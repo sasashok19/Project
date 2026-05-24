@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 export default function FeedbackForm({ onSubmit }) {
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
@@ -20,7 +22,7 @@ export default function FeedbackForm({ onSubmit }) {
     }
     setSubmitting(true);
     try {
-      const { data } = await axios.post('/api/feedbacks', { name, message });
+      const { data } = await axios.post(`${API_URL}/api/feedbacks`, { name, message });
       onSubmit(data);
       setAcknowledgement(data.acknowledgement || '');
       setName('');

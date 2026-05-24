@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+
+const API_URL = import.meta.env.VITE_API_URL || '';
 import FeedbackForm from './components/FeedbackForm';
 import FeedbackWall from './components/FeedbackWall';
 import SummaryPanel from './components/SummaryPanel';
@@ -14,7 +16,7 @@ export default function App() {
 
   const fetchFeedbacks = useCallback(async () => {
     try {
-      const { data } = await axios.get('/api/feedbacks');
+      const { data } = await axios.get(`${API_URL}/api/feedbacks`);
       setFeedbacks(data);
     } catch {
       // silent fail on background polling
@@ -36,7 +38,7 @@ export default function App() {
     setSummaryError('');
     setSummary(null);
     try {
-      const { data } = await axios.get(`/api/feedbacks/summarize?period=${period}`);
+      const { data } = await axios.get(`${API_URL}/api/feedbacks/summarize?period=${period}`);
       setSummary(data);
     } catch (err) {
       setSummaryError(err.response?.data?.error || 'Failed to summarize feedbacks.');

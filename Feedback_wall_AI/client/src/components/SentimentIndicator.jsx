@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 const PERIOD_OPTIONS = [
   { value: '7d',  label: 'Last 7 Days' },
   { value: '1m',  label: 'Last 1 Month' },
@@ -41,7 +43,7 @@ export default function SentimentIndicator() {
 
     const fetchSentiment = async () => {
       try {
-        const { data: result } = await axios.get(`/api/feedbacks/sentiment?period=${period}`);
+        const { data: result } = await axios.get(`${API_URL}/api/feedbacks/sentiment?period=${period}`);
         if (!active) return;
         setData(result);
         consecutiveErrors.current = 0;
