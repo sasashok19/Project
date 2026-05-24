@@ -2,3 +2,4 @@
 .env
 node_modules/
 server/db/feedback.db
+"Feedback_wall_AI/Open AI API Key.txt"
