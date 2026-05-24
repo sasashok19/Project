@@ -9,7 +9,11 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const CLIENT_DIST = path.join(__dirname, "../client/dist");
 
-app.use(cors());
+app.use(
+  cors({
+    origin: ["http://localhost:5173", "https://feedbackwall-beta.vercel.app/"],
+  }),
+);
 app.use(express.json());
 
 initDb();
