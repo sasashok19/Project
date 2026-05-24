@@ -1,0 +1,4 @@
+# .gitignore
+.env
+node_modules/
+server/db/feedback.db

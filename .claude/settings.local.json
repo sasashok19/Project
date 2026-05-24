@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\server\" -Recurse -Force -Confirm:$false)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\client\" -Recurse -Force -Confirm:$false)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\package.json\" -Force -Confirm:$false)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\.env\" -Force -Confirm:$false)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\.gitignore\" -Force -Confirm:$false)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\Ashok Srinivasan\\\\Desktop\\\\Ashok\\\\AI\\\\Project\\\\Feedback_wall\\\\railway.json\" -Force -Confirm:$false)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3001\" -UseBasicParsing -TimeoutSec 5; \"Status: $\\($r.StatusCode\\), Content-Length: $\\($r.Content.Length\\)\" } catch { \"Error: $_\" })",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3001/api/health)",
+      "Bash(node index.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
+      "Bash(curl -s http://localhost:3001/api/feedbacks)",
+      "Bash(python -c \"import sys,json; r=json.load\\(sys.stdin\\); print\\(list\\(r[0].keys\\(\\)\\) if r else 'empty'\\)\")",
+      "Bash(npm install *)"
+    ]
+  }
+}
